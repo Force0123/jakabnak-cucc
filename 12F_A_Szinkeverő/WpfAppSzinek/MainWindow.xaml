@@ -1,0 +1,57 @@
+﻿<Window x:Class="WpfAppSzinek.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfAppSzinek"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            
+            <Slider ValueChanged="sliChanged" x:Name="sliRed" Minimum="0" Maximum="255"
+                    />
+            <Label x:Name="lbRed" Content="0" Background="Cornsilk"/>
+
+            <Slider ValueChanged="sliChanged" x:Name="sliGreen" Minimum="0" Maximum="255"
+                    />
+            <Label x:Name="lbGreen" Content="0" Background="Cornsilk"/>
+
+            <Slider ValueChanged="sliChanged" x:Name="sliBlue" Minimum="0" Maximum="255"
+                    />
+            <Label x:Name="lbBlue" Content="0" Background="Cornsilk"/>
+
+            <Ellipse Height="150"
+                     Width="150"
+                 Margin="20px"
+                 Fill="Black"
+                     
+            x:Name="ellipseSample" MouseRightButtonUp="addToList"/>
+
+        </StackPanel>
+
+
+        <ListBox x:Name="lbSzinek"
+                 Grid.Column="1" 
+                 Background="LightGoldenrodYellow" 
+                 Margin="30 10" SelectionChanged="colorChange" 
+                 />
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2"
+            Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="btnSave" Content="Mentés CSV-be!" />
+
+
+            <Button x:Name="btnLoad" Content="Betöltés CSV-ből!"/>
+        </StackPanel>
+    </Grid>
+</Window>
